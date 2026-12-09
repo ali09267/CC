@@ -41,7 +41,7 @@ async def validate_request_origin(request: Request, call_next):
         origin = request.headers.get("origin")
 
         # Require a trusted Origin for browser state-changing requests.
-        if origin not in ALLOWED_ORIGINS:
+        if origin and origin not in ALLOWED_ORIGINS:
             return JSONResponse(
                 status_code=403, content={"detail": "Untrusted request origin."}
             )
